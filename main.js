@@ -347,12 +347,22 @@ const retractBtn = document.getElementById('retract-btn');
 
 if (extrudeBtn) {
   extrudeBtn.addEventListener('click', () => {
-    serial.send(["G91", "G0 B-2", "G90"]); 
+    const deg = document.getElementById('jobDispenseDeg').valueAsNumber;
+    if (isNaN(deg)) {
+        alert('Invalid extrude degrees value');
+        return;
+    }
+    serial.send(["G91", `G0 B-${deg}`, "G90"]);
   });
 }
 if (retractBtn) {
   retractBtn.addEventListener('click', () => {
-    serial.send(["G91", "G0 B2", "G90"]);
+    const deg = document.getElementById('jobRetractionDeg').valueAsNumber;
+    if (isNaN(deg)) {
+        alert('Invalid retraction degrees value');
+        return;
+    }
+    serial.send(["G91", `G0 B${deg}`, "G90"]);
   });
 }
 
